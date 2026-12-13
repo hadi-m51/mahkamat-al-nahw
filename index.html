@@ -415,10 +415,18 @@
 
     html[data-theme="moeLight"] .hud-bar,
     html[data-theme="moeLight"] .group-turn-banner,
-    html[data-theme="moeLight"] .floating-objection-dock {
+    html[data-theme="moeLight"] .floating-objection-dock,
+    html[data-theme="moeLight"] .next-case-row,
+    html[data-theme="moeLight"] .floating-gavels-bar {
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(233, 247, 244, 0.96));
       border-color: #29968b;
       color: var(--ink-900);
+      box-shadow: 0 12px 26px rgba(17, 75, 92, 0.18);
+    }
+
+    html[data-theme="moeLight"] .floating-gavels-bar.gavel-alert {
+      border-color: #ff4757;
+      box-shadow: 0 0 20px rgba(225, 45, 63, 0.45);
     }
 
     html[data-theme="moeLight"] .judge-tag,
@@ -517,7 +525,8 @@
       color: #0e5460;
     }
 
-    html[data-theme="moeLight"] .result-card-footer div:last-child {
+    html[data-theme="moeLight"] .result-card-footer .result-card-school,
+    html[data-theme="moeLight"] .result-card-footer .result-card-disclaimer {
       color: #2b5a68 !important;
     }
 
@@ -1314,6 +1323,149 @@
       transform: scale(0.85) rotate(-25deg);
     }
 
+    .gavel-icon.just-lost {
+      animation: gavelIconLoseFlash 0.85s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+    }
+
+    .metric-box.gavel-alert {
+      animation: gavelBoxFlashShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes gavelBoxFlashShake {
+      0%, 100% { transform: translateX(0); }
+      15% {
+        transform: translateX(-5px) scale(1.04);
+        background: rgba(225, 45, 63, 0.26);
+        border-color: #ff4757;
+        box-shadow: 0 0 18px rgba(225, 45, 63, 0.52);
+      }
+      32% {
+        transform: translateX(5px) scale(1.04);
+        background: rgba(225, 45, 63, 0.34);
+        border-color: #ff4757;
+        box-shadow: 0 0 22px rgba(225, 45, 63, 0.65);
+      }
+      50% {
+        transform: translateX(-4px);
+        background: rgba(225, 45, 63, 0.22);
+        border-color: #e12d3f;
+      }
+      68% {
+        transform: translateX(4px);
+        background: rgba(225, 45, 63, 0.26);
+        border-color: #ff4757;
+      }
+      84% {
+        transform: translateX(-2px);
+        background: rgba(225, 45, 63, 0.12);
+      }
+    }
+
+    @keyframes gavelIconLoseFlash {
+      0% {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px #ff2e43) sepia(1) hue-rotate(-50deg) saturate(6);
+        transform: scale(1.26) rotate(0deg);
+      }
+      22% {
+        opacity: 1;
+        filter: drop-shadow(0 0 13px #ff2e43) sepia(1) hue-rotate(-50deg) saturate(7);
+        transform: scale(1.22) rotate(-20deg);
+      }
+      45% {
+        opacity: 0.95;
+        filter: drop-shadow(0 0 10px #ff2e43) sepia(1) hue-rotate(-50deg) saturate(5);
+        transform: scale(1.16) rotate(16deg);
+      }
+      70% {
+        opacity: 0.72;
+        filter: drop-shadow(0 0 6px #e12d3f) sepia(0.75) hue-rotate(-50deg) saturate(3);
+        transform: scale(0.96) rotate(-22deg);
+      }
+      100% {
+        opacity: 0.22;
+        filter: grayscale(1);
+        transform: scale(0.85) rotate(-25deg);
+      }
+    }
+
+    /* شريط المطارق العائم عند التمرير لأسفل */
+    .floating-gavels-bar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 97;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(11, 20, 38, 0.95), rgba(32, 22, 16, 0.95));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      color: var(--cream-100);
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      font-weight: 800;
+      max-width: calc(100vw - 24px);
+      white-space: nowrap;
+      pointer-events: auto;
+    }
+
+    .floating-gavels-bar.visible {
+      display: inline-flex;
+      animation: floatingGavelsIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .floating-gavels-bar.gavel-alert {
+      animation: floatingGavelsFlashShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes floatingGavelsIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -14px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+
+    @keyframes floatingGavelsFlashShake {
+      0%, 100% {
+        transform: translateX(-50%);
+      }
+      14% {
+        transform: translateX(calc(-50% - 5px)) scale(1.04);
+        background: rgba(225, 45, 63, 0.3);
+        border-color: #ff4757;
+        box-shadow: 0 0 18px rgba(225, 45, 63, 0.55);
+      }
+      32% {
+        transform: translateX(calc(-50% + 5px)) scale(1.04);
+        background: rgba(225, 45, 63, 0.38);
+        border-color: #ff4757;
+        box-shadow: 0 0 22px rgba(225, 45, 63, 0.68);
+      }
+      50% {
+        transform: translateX(calc(-50% - 4px));
+        background: rgba(225, 45, 63, 0.24);
+        border-color: #e12d3f;
+      }
+      68% {
+        transform: translateX(calc(-50% + 4px));
+        background: rgba(225, 45, 63, 0.28);
+        border-color: #ff4757;
+      }
+      84% {
+        transform: translateX(calc(-50% - 2px));
+        background: rgba(225, 45, 63, 0.14);
+      }
+    }
+
     /* Progress Bar */
     .case-progress-wrap {
       margin-bottom: clamp(12px, 2.4vw, 16px);
@@ -1907,12 +2059,39 @@
 
     .next-case-row {
       display: none;
-      justify-content: flex-end;
-      margin-top: 4px;
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100vw - 24px), 440px);
+      background: linear-gradient(135deg, rgba(var(--surface-900-rgb), 0.96), rgba(var(--surface-warm-rgb), 0.96));
+      border: 2px solid var(--gold-400);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48), 0 0 0 4px rgba(var(--accent-rgb), 0.18);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      z-index: 98;
     }
 
     .next-case-row.visible {
       display: flex;
+      animation: nextCasePopUp 0.36s cubic-bezier(0.22, 1.32, 0.45, 1) forwards;
+    }
+
+    .next-case-row .btn {
+      width: 100%;
+    }
+
+    @keyframes nextCasePopUp {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(28px) scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
     }
 
     /* Dramatic "أعترض!" Overlay Stamp */
@@ -3475,14 +3654,21 @@
             <h4><span>💡</span><span>القاعدة في سطر</span></h4>
             <p id="ruleInLineText"></p>
           </div>
-
-          <div id="nextCaseRow" class="next-case-row">
-            <button type="button" id="nextCaseBtn" class="btn btn-emerald">
-              <span id="nextCaseBtnText">الانتقال إلى القضية التالية</span>
-              <span>⬅️</span>
-            </button>
-          </div>
         </div>
+      </div>
+
+      <!-- زر الانتقال إلى القضية التالية (ينبثق عائماً دون الحاجة للتمرير) -->
+      <div id="nextCaseRow" class="next-case-row" role="region" aria-live="polite">
+        <button type="button" id="nextCaseBtn" class="btn btn-emerald">
+          <span id="nextCaseBtnText">الانتقال إلى القضية التالية</span>
+          <span>⬅️</span>
+        </button>
+      </div>
+
+      <!-- شريط المطارق العائم عند التمرير لأسفل -->
+      <div id="floatingGavelsBar" class="floating-gavels-bar" role="status" aria-live="polite">
+        <span id="floatingGavelsLabel">هيبة المحكمة:</span>
+        <div class="gavels-rack" id="floatingGavelsRack"></div>
       </div>
 
       <!-- نافذة فتح القضية السرية بعد القضية الرابعة -->
@@ -3560,7 +3746,10 @@
 
         <div class="result-card-footer">
           <div>إعداد الأستاذة: عهود القحطاني | بإشراف المديرة: سلطانة الدويش</div>
-          <div style="font-size: 0.82rem; color: var(--cream-200); margin-top: 2px;">الثانوية الرابعة والثلاثون بعد المئة — الرياض</div>
+          <div class="result-card-school" style="font-size: 0.82rem; color: var(--cream-200); margin-top: 2px;">الثانوية الرابعة والثلاثون بعد المئة — الرياض</div>
+          <div class="result-card-disclaimer" style="font-size: clamp(0.68rem, 1.8vw, 0.76rem); color: var(--cream-200); opacity: 0.84; margin-top: 6px; font-weight: 500;">
+            تنويه: هذه البطاقة تشجيعية ضمن نشاط لاصفّي تفاعلي، ولا تُعدُّ شهادةً أو وثيقةً رسميةً معتمدة.
+          </div>
         </div>
       </div>
     </section>
@@ -3572,13 +3761,13 @@
     <div class="objection-stamp-text">أعترض!</div>
   </div>
 
-  <!-- الشخصية الجانبية وغيمة الهمس + زر اللمبة بعد المحاولة الثانية الخاطئة -->
+  <!-- الشخصية الجانبية وغيمة التلميح والتحذير + زر اللمبة عند المحاولة الثالثة -->
   <div id="whisperCompanion" class="whisper-companion" role="status" aria-live="polite">
     <div class="whisper-avatar-wrap" id="whisperAvatarWrap"></div>
     <div class="whisper-cloud">
       <div class="whisper-cloud-head">
-        <span class="whisper-cloud-title">💭 همسة المستشارة</span>
-        <button type="button" id="whisperCloseBtn" class="whisper-close-btn" aria-label="إخفاء داخل اللمبة">×</button>
+        <span class="whisper-cloud-title" id="whisperCloudTitle">💡 تلميح المستشارة</span>
+        <button type="button" id="whisperCloseBtn" class="whisper-close-btn" aria-label="إخفاء">×</button>
       </div>
       <div class="whisper-cloud-text" id="whisperCloudText"></div>
     </div>
@@ -3939,7 +4128,7 @@
               brief: '📌 القصة: دخلت «إنَّ» على جملةٍ بسيطةٍ، لكنّها أخطأتْ في حركةِ اسمِها! اقرئي كلامها بالأسفل واضغطي على الكلمةِ التي حركتُها خطأ.',
               tokens: ['يا', 'قاضيةُ،', 'كتبتُ', 'في', 'اللوحةِ:', 'إنَّ', 'العلمُ', 'نورٌ.'],
               errorIndex: 6, // العلمُ
-              whisperHint: 'همسة: انظري إلى الكلمة التي جاءت بعد «إنَّ» مباشرةً؛ حقّها النصب بالفتحة!',
+              whisperHint: 'تلميح: انظري إلى الكلمة التي جاءت بعد «إنَّ» مباشرةً؛ حقّها النصب بالفتحة!',
               wordHint: '«إنَّ» تنصبُ الكلمةَ التي تليها بالفتحةِ، فهل كلمة «العلمُ» منصوبةٌ أم مرفوعةٌ؟',
               rulingHint: 'تذكّري القاعدةَ: «إنَّ» تنصبُ اسمَها وترفعُ خبرَها (إنَّ العلمَ نورٌ).',
               rulingQuestion: 'لماذا تُعدُّ الضمةُ على كلمة «العلمُ» خطأً بعد «إنَّ»؟',
@@ -3960,7 +4149,7 @@
                 'إنَّ', 'الطالبةُ', 'مجتهدةٌ', 'في', 'دروسِها.'
               ],
               errorIndex: 12, // الطالبةُ
-              whisperHint: 'همسة: راقبي آخر الجملة بعد «إنَّ»؛ الكلمة التي دخلت عليها «إنَّ» يجب أن تُنصب بالفتحة!',
+              whisperHint: 'تلميح: راقبي آخر الجملة بعد «إنَّ»؛ الكلمة التي دخلت عليها «إنَّ» يجب أن تُنصب بالفتحة!',
               wordHint: 'تأمّلي آخرَ الإفادةِ بعدَ نقطتَي التفسيرِ، وتحديداً الكلمةَ التي دخلتْ عليها «إنَّ» مباشرةً؛ هل حركتُها الفتحةُ أم الضمةُ؟',
               rulingHint: 'تذكّري القاعدةَ الذهبيةَ: «إنَّ» عكسُ «كانَ»؛ فهي تنصبُ المبتدأَ ويُسمّى اسمَها، وترفعُ الخبرَ ويُسمّى خبرَها!',
               rulingQuestion: 'لماذا تُعدُّ حركةُ الضمةِ على كلمة «الطالبةُ» خطأً في جملة «إنَّ الطالبةُ مجتهدةٌ»؟',
@@ -3977,7 +4166,7 @@
               brief: '📌 القصة: دخلت «إنَّ» على جملةٍ فيها جمعُ مذكرٍ سالمٌ، فغيّرت علامةَ إعرابهِ! اقرئي كلامها بالأسفل واضغطي على الكلمة المخالفة.',
               tokens: ['سعادةَ', 'القاضيةِ،', 'سجّلتُ', 'في', 'السجلِّ:', 'إنَّ', 'المعلمونَ', 'مخلصونَ', 'في', 'عملِهِم.'],
               errorIndex: 6, // المعلمونَ
-              whisperHint: 'همسة: اسم «إنَّ» منصوب دائماً؛ فما علامة نصب جمع المذكر السالم؟ الياء أم الواو؟',
+              whisperHint: 'تلميح: اسم «إنَّ» منصوب دائماً؛ فما علامة نصب جمع المذكر السالم؟ الياء أم الواو؟',
               wordHint: 'اسمُ «إنَّ» منصوبٌ دائماً، وجمعُ المذكرِ السالمِ يُنصبُ بالياءِ لا بالواوِ!',
               rulingHint: 'جمعُ المذكرِ السالمِ يُنصبُ بالياءِ («المعلمينَ») ويُرفعُ بالواوِ («مخلصونَ»)!',
               rulingQuestion: 'لماذا تُعدُّ كلمة «المعلمونَ» خطأً في جملة «إنَّ المعلمونَ مخلصونَ»؟',
@@ -4007,7 +4196,7 @@
               brief: '📌 القصة: سبقت أداةُ الجزمِ «لم» فعلاً ينتهي بحرفِ علةٍ (الياء)، لكنَّ الياءَ بقيتْ ولم تُحذف! اقرئي الإفادةَ واضغطي على الفعلِ الخطأ.',
               tokens: ['سعادةَ', 'القاضيةِ،', 'ذكرتُ', 'في', 'المحضرِ:', 'لم', 'يمشي', 'الصادقُ', 'في', 'الكذبِ.'],
               errorIndex: 6, // يمشي
-              whisperHint: 'همسة: «لم» أداة جزم تحذف حرف العلة من آخر الفعل الذي يليها مباشرةً!',
+              whisperHint: 'تلميح: «لم» أداة جزم تحذف حرف العلة من آخر الفعل الذي يليها مباشرةً!',
               wordHint: '«لم» أداةُ جزمٍ تحذفُ حرفَ العلةِ من آخرِ الفعلِ المضارعِ؛ فهل حُذفت الياءُ هنا؟',
               rulingHint: 'المضارع المعتل الآخر يُجزم بحذف حرف العلة من آخره بعد «لم»!',
               rulingQuestion: 'لماذا يُعدُّ بقاءُ الياءِ في الفعل «يمشي» بعد «لم» خطأً؟',
@@ -4028,7 +4217,7 @@
                 'ففي', 'محضري:', 'لن', 'يمشِ', 'المتهمُ', 'في', 'طريقِ', 'الباطلِ.'
               ],
               errorIndex: 14, // يمشِ
-              whisperHint: 'همسة: انظري إلى الفعل الواقع بعد «لن» مباشرةً؛ «لن» تنصب ولا تحذف الياء!',
+              whisperHint: 'تلميح: انظري إلى الفعل الواقع بعد «لن» مباشرةً؛ «لن» تنصب ولا تحذف الياء!',
               wordHint: 'ابحثي في السطرِ الأخيرِ بعدَ أداةِ النصبِ «لن» مباشرةً؛ ستجدينَ فعلاً مضارعاً حُذفتْ ياؤُه خطأً وكأنّه مجزومٌ!',
               rulingHint: 'فرّقي بين «لم» الجازمةِ التي تحذفُ حرفَ العلةِ، و«لن» الناصبةِ التي تُبقي الياءَ وتُظهرُ عليها الفتحةَ!',
               rulingQuestion: 'لماذا يُعدُّ حذفُ الياءِ في الفعل «يمشِ» بعد «لَنْ» خطأً نحويّاً؟',
@@ -4045,7 +4234,7 @@
               brief: '📌 القصة: دخلت أداةُ النصبِ «كي» على فعلٍ مضارعٍ معتلِّ الآخرِ بالواوِ، فحُذفت واوُه خطأً كأنّه مجزومٌ! اقرئي كلامَ المتهمِ واضغطي على الفعلِ الخطأ.',
               tokens: ['سعادةَ', 'القاضيةِ،', 'تدرّبتُ', 'كثيراً', 'كي', 'أسمُ', 'بأخلاقي', 'وعلمي', 'في', 'المدرسةِ.'],
               errorIndex: 5, // أسمُ
-              whisperHint: 'همسة: «كي» من أدوات النصب لا الجزم؛ ابحثي عن الفعل الذي حُذفت واوُه بعدها!',
+              whisperHint: 'تلميح: «كي» من أدوات النصب لا الجزم؛ ابحثي عن الفعل الذي حُذفت واوُه بعدها!',
               wordHint: 'حذفُ الواوِ في «أسمُ» لا يكونُ إلا مع أدواتِ الجزمِ، أمّا بعدَ «كي» الناصبةِ فتبقى الواوُ مفتوحةً: «أسموَ»!',
               rulingHint: '«كي» أداةُ نصبٍ تُبقي الواوَ وتظهرُ عليها الفتحةُ («كي أسموَ»)!',
               rulingQuestion: 'لماذا يُعدُّ حذفُ الواوِ في «أسمُ» بعد أداةِ النصبِ «كي» خطأً نحويّاً؟',
@@ -4075,7 +4264,7 @@
               brief: '📌 القصة: يقولُ الشاهدُ إنّهُ هو مَن كتبَ التقريرَ، لكنّهُ سمّى نفسَهُ «المَكْتُوبُ» (اسم مفعول) بدلاً من «الكاتِبُ»! اضغطي على الكلمةِ الخطأ.',
               tokens: ['يا', 'قاضيةُ،', 'أنا', 'الذي', 'كتبتُ', 'التقريرَ؛', 'فأنا', 'المَكْتُوبُ', 'لهذا', 'التقريرِ!'],
               errorIndex: 7, // المَكْتُوبُ
-              whisperHint: 'همسة: مَن قامَ بالكتابةِ يُسمّى «الكاتِب»، لا «المكتوب»!',
+              whisperHint: 'تلميح: مَن قامَ بالكتابةِ يُسمّى «الكاتِب»، لا «المكتوب»!',
               wordHint: 'انظري للكلمةِ التي جاءتْ على وزنِ «مَفْعُول» مع أنَّه هو مَن قامَ بالفعلِ!',
               rulingHint: 'اسمُ الفاعلِ من الثلاثيِّ على وزنِ «فاعِل» (كاتب)، أمّا «مَفْعُول» فاسمُ مفعولٍ!',
               rulingQuestion: 'لماذا تُعدُّ كلمة «المَكْتُوبُ» خطأً في جملة «أنا الذي كتبتُ التقريرَ؛ فأنا المَكْتُوبُ»؟',
@@ -4096,7 +4285,7 @@
                 'ولستُ', 'منتحلةً', 'للصفةِ!'
               ],
               errorIndex: 9, // المَسْمُوعَةُ
-              whisperHint: 'همسة: هي التي «سمعتِ» الخبر، فابحثي عن كلمة على وزن «مفعولة» بدلاً من «فاعلة»!',
+              whisperHint: 'تلميح: هي التي «سمعتِ» الخبر، فابحثي عن كلمة على وزن «مفعولة» بدلاً من «فاعلة»!',
               wordHint: 'الشاهدةُ تقولُ إنّها هي مَن «سمعتِ» الخبرَ؛ ابحثي عن الكلمةِ التي جاءتْ على وزنِ «مَفْعُولة» بدلاً من «فاعِلة»!',
               rulingHint: 'اسألي نفسَكِ: مَن قامَ بالفعلِ يُسمّى «اسم فاعل» على وزنِ فاعِل، أمّا وزنُ «مَفْعُول» فهو لمَن وقعَ عليهِ الفعلُ!',
               rulingQuestion: 'لماذا أخطأت الشاهدةُ عندما وصفتْ نفسَها بـ«المَسْمُوعَةُ للخبرِ»؟',
@@ -4113,7 +4302,7 @@
               brief: '📌 القصة: يتحدّثُ المتهمُ عن فعلٍ رباعيٍّ (أَكْرَمَ)، ويدّعي أنَّهُ هو مَن قامَ بالإكرامِ (اسم فاعل)، لكنّهُ فتحَ الحرفَ قبلَ الأخيرِ فصارَ اسمَ مفعولٍ! اضغطي على الكلمةِ الخطأ.',
               tokens: ['سعادةَ', 'القاضيةِ،', 'أنا', 'الذي', 'أكرمتُ', 'الضيفَ', 'بشهامةٍ؛', 'فأنا', 'المُكْرَمُ', 'للضيفِ', 'اليومَ!'],
               errorIndex: 8, // المُكْرَمُ
-              whisperHint: 'همسة: في المشتق غير الثلاثي، الكسر قبل الآخر لاسم الفاعل (مُكْرِم) والفتح لاسم المفعول (مُكْرَم)!',
+              whisperHint: 'تلميح: في المشتق غير الثلاثي، الكسر قبل الآخر لاسم الفاعل (مُكْرِم) والفتح لاسم المفعول (مُكْرَم)!',
               wordHint: 'مَن قامَ بالإكرامِ تُكسرُ راؤُه: «المُكْرِمُ» (اسم فاعل)، أمّا «المُكْرَمُ» بفتحِ الراءِ فهو اسمُ مفعولٍ!',
               rulingHint: 'في غير الثلاثيِّ: ميمٌ مضمومةٌ وكسرُ ما قبلَ الآخرِ لاسمِ الفاعلِ («المُكْرِمُ»)!',
               rulingQuestion: 'لماذا أخطأ المتهمُ بقولهِ: «أنا الذي أكرمتُ الضيفَ؛ فأنا المُكْرَمُ للضيفِ»؟',
@@ -4143,7 +4332,7 @@
               brief: '📌 القصة: قدّمنا المفعولَ بهِ (التفاحةَ) على الفاعلِ! اسألي نفسَكِ: مَن الذي أكلَ؟ واضغطي على الكلمةِ التي حركتُها خطأ.',
               tokens: ['انظري', 'يا', 'قاضيةُ', 'إلى', 'الجملةِ:', 'أكلَ', 'التفاحةَ', 'الولدَ', 'في', 'الفسحةِ.'],
               errorIndex: 7, // الولدَ
-              whisperHint: 'همسة: «الولد» هو الذي أكل التفاحة؛ فما حركته: الضمة أم الفتحة؟',
+              whisperHint: 'تلميح: «الولد» هو الذي أكل التفاحة؛ فما حركته: الضمة أم الفتحة؟',
               wordHint: '«الولدُ» هو الفاعلُ الذي أكلَ، وحقُّ الفاعلِ الرفعُ بالضمةِ لا الفتحةِ!',
               rulingHint: 'الفاعلُ مرفوعٌ بالضمةِ دائماً حتى لو تأخّرَ في الجملةِ!',
               rulingQuestion: 'لماذا تُعدُّ الفتحةُ على كلمة «الولدَ» خطأً في جملة «أكلَ التفاحةَ الولدَ»؟',
@@ -4164,7 +4353,7 @@
                 'قرأتِ', 'القصيدةَ', 'الطالبةَ', 'في', 'الإذاعةِ', 'المدرسيةِ!'
               ],
               errorIndex: 12, // الطالبةَ
-              whisperHint: 'همسة: مَن التي قرأتْ؟ «الطالبة»! إذن هي الفاعل المؤخر ويجب أن تُرفع بالضمة!',
+              whisperHint: 'تلميح: مَن التي قرأتْ؟ «الطالبة»! إذن هي الفاعل المؤخر ويجب أن تُرفع بالضمة!',
               wordHint: 'انظري إلى الجملةِ بعدَ كلمةِ «الدليلَ:»، واسألي: مَن التي قامتْ بالقراءةِ؟ هل من المعقولِ أنْ تكونَ حركتُها الفتحةَ؟',
               rulingHint: 'الترتيبُ لا يصنعُ الفاعلَ! الذي يقومُ بالفعلِ هو الفاعلُ المرفوعُ بالضمةِ حتى لو تأخّرَ في الجملةِ.',
               rulingQuestion: 'في جملة (قرأتِ القصيدةَ الطالبةَ)، لماذا تُعدُّ حركةُ كلمة «الطالبةَ» خاطئةً؟',
@@ -4181,7 +4370,7 @@
               brief: '📌 القصة: تقدّم المفعولُ بهِ على الفاعلِ في جملةٍ فيها مثنّى! اسألي نفسَكِ: مَن التي كافأتْ ومَن اللتانِ كوفِئَتا؟ واضغطي على الكلمةِ التي علامتُها خطأ.',
               tokens: ['سعادةَ', 'القاضيةِ،', 'انظري', 'المشهدَ:', 'كافأتِ', 'المتفوقتانِ', 'المديرةُ', 'في', 'الحفلِ', 'الختاميِّ.'],
               errorIndex: 5, // المتفوقتانِ
-              whisperHint: 'همسة: «المديرةُ» هي الفاعل التي كافأت، فالمثنى قبلها مفعول به منصوب بالياء!',
+              whisperHint: 'تلميح: «المديرةُ» هي الفاعل التي كافأت، فالمثنى قبلها مفعول به منصوب بالياء!',
               wordHint: '«المتفوقتينِ» مفعولٌ بهِ مقدَّمٌ منصوبٌ، والمثنّى يُنصبُ بالياءِ لا بالألفِ!',
               rulingHint: 'المثنّى يُرفعُ بالألفِ ويُنصبُ بالياءِ؛ و«المتفوقتينِ» هنا مفعولٌ بهِ مقدَّمٌ منصوبٌ!',
               rulingQuestion: 'في جملة (كافأتِ المتفوقتانِ المديرةُ)، لماذا تُعدُّ كلمة «المتفوقتانِ» خطأً؟',
@@ -4211,7 +4400,7 @@
               brief: '📌 القضية السرية: جملةٌ قصيرةٌ فيها عددٌ ومعدودٌ! تذكّري أنَّ الأعدادَ (3–10) تخالفُ مفردَ المعدودِ في التذكيرِ والتأنيثِ، فاضغطي على العددِ الخطأ.',
               tokens: ['سعادةَ', 'القاضيةِ،', 'قرأتُ', 'في', 'المكتبةِ', 'أربعَ', 'كتبٍ', 'مفيدةٍ', 'اليومَ.'],
               errorIndex: 5, // أربعَ
-              whisperHint: 'همسة: ما مفرد «كتبٍ»؟ «كتاب» (مذكر)، والعدد 4 يخالف المعدود!',
+              whisperHint: 'تلميح: ما مفرد «كتبٍ»؟ «كتاب» (مذكر)، والعدد 4 يخالف المعدود!',
               wordHint: 'مفردُ «كتب» هو «كتاب» (مذكّرٌ)، والأعدادُ (3–10) تخالفُ المعدودَ، لذا يجبُ تأنيثُ العددِ: «أربعةَ»!',
               rulingHint: 'مفردُ «كتب» مذكّرٌ («كتاب»)، فيجبُ أنْ يكونَ العددُ مؤنثاً: «أربعةَ كتبٍ»!',
               rulingQuestion: 'لماذا يُعدُّ العددُ «أربعَ» خطأً في جملة «قرأتُ أربعَ كتبٍ»؟',
@@ -4232,7 +4421,7 @@
                 'من', 'مصادرَ', 'موثوقةٍ', 'قبلَ', 'الجلسةِ!'
               ],
               errorIndex: 8, // ثلاثةَ
-              whisperHint: 'همسة: مفرد «قصصٍ» هو «قصة» (مؤنث)، والعدد 3 يخالفه؛ هل يُكتب «ثلاثةَ» أم «ثلاثَ»؟',
+              whisperHint: 'تلميح: مفرد «قصصٍ» هو «قصة» (مؤنث)، والعدد 3 يخالفه؛ هل يُكتب «ثلاثةَ» أم «ثلاثَ»؟',
               wordHint: 'ركّزي على العددِ المكتوبِ قبلَ كلمةِ «قصصٍ»؛ تذكّري أنَّ مفردَ «قصص» هو «قصّة» (مؤنثٌ)، فهل يصحُّ تأنيثُ العددِ معها؟',
               rulingHint: 'الأعدادُ (3 إلى 10) تُخالفُ مفردَ المعدودِ دائماً؛ ومفردُ «قصص» مؤنثٌ، إذن لا بدَّ أنْ يكونَ العددُ مذكراً بلا تاءٍ!',
               rulingQuestion: 'في عبارة (راجعتُ ثلاثةَ قصصٍ)، لماذا يُعدُّ تأنيثُ العددِ «ثلاثةَ» خطأً؟',
@@ -4249,7 +4438,7 @@
               brief: '📌 القضية السرية: تحدٍّ في «الممنوع من الصرف»! وردتْ صيغةُ منتهى الجموعِ مجرورةً بحرفِ الجرِّ لكنّها نُوِّنتْ وكُسرتْ خطأً رغمَ تجرّدِها من «أل» والإضافة! اضغطي على الكلمةِ الخطأ.',
               tokens: ['سعادةَ', 'القاضيةِ،', 'بحثتُ', 'في', 'مساجدٍ', 'كثيرةٍ', 'عن', 'مخطوطاتٍ', 'تاريخيةٍ', 'نادرةٍ.'],
               errorIndex: 4, // مساجدٍ
-              whisperHint: 'همسة: «مساجد» على صيغة منتهى الجموع (ممنوعة من الصرف)؛ لا تُنوَّن وتُجرُّ بالفتحة بعد «في»!',
+              whisperHint: 'تلميح: «مساجد» على صيغة منتهى الجموع (ممنوعة من الصرف)؛ لا تُنوَّن وتُجرُّ بالفتحة بعد «في»!',
               wordHint: 'كلمةُ «مساجد» ممنوعةٌ من الصرفِ؛ فلا تُنوَّنُ وتُجرُّ بالفتحةِ نيابةً عن الكسرةِ: «في مساجدَ»!',
               rulingHint: 'صيغةُ منتهى الجموعِ الخاليةُ من «أل» والإضافةِ تُجرُّ بالفتحةِ نيابةً عن الكسرةِ بلا تنوين!',
               rulingQuestion: 'لماذا يُعدُّ تنوينُ كلمة «مساجدٍ» بالكسرِ في «في مساجدٍ كثيرةٍ» خطأً؟',
@@ -4281,7 +4470,7 @@
           brief: '📌 القصة: دخلَ الفعلُ الناسخُ «كانَ» على جملةٍ اسميةٍ، لكنّهُ رفعَ خبرَهُ بدلاً من نصبِهِ! اضغطي على الكلمةِ الخطأ.',
           tokens: ['يا', 'قاضيةُ،', 'كتبتُ', 'في', 'السجلِّ:', 'كانَ', 'الجوُّ', 'جميلٌ', 'في', 'الطائفِ.'],
           errorIndex: 7, // جميلٌ
-          whisperHint: 'همسة: «كانَ» ترفع اسمها «الجوُّ» وتنصب خبرها؛ فهل «جميلٌ» منصوبة؟',
+          whisperHint: 'تلميح: «كانَ» ترفع اسمها «الجوُّ» وتنصب خبرها؛ فهل «جميلٌ» منصوبة؟',
           wordHint: 'خبرُ «كانَ» منصوبٌ بالفتحةِ، فابحثي عن الكلمةِ التي جاءتْ مرفوعةً بعد «الجوُّ»!',
           rulingHint: '«كانَ» ترفع المبتدأ وتنصب الخبر: «كانَ الجوُّ جميلاً».',
           rulingQuestion: 'لماذا تُعدُّ كلمة «جميلٌ» خطأً بعد «كانَ الجوُّ»؟',
@@ -4306,7 +4495,7 @@
           brief: '📌 القصة: وردَ اسمٌ من الأسماءِ الخمسةِ في موقعِ الفاعلِ المرفوعِ، لكنّ الكاتبَ نصبهُ بالألفِ! اضغطي على الكلمةِ الخطأ.',
           tokens: ['سعادةَ', 'القاضيةِ،', 'سجّلتُ', 'في', 'القاعةِ:', 'حضرَ', 'أخاكَ', 'إلى', 'المدرسةِ', 'مبكراً.'],
           errorIndex: 6, // أخاكَ
-          whisperHint: 'همسة: مَن الذي حضر؟ «أخوكَ» فاعل، والأسماء الخمسة تُرفع بالواو!',
+          whisperHint: 'تلميح: مَن الذي حضر؟ «أخوكَ» فاعل، والأسماء الخمسة تُرفع بالواو!',
           wordHint: '«أخو» من الأسماءِ الخمسةِ، وعلامةُ رفعِهِ الواوُ لا الألفُ لأنّه فاعلٌ لـ«حضرَ»!',
           rulingHint: 'الفاعلُ مرفوعٌ، وعلامةُ رفعِ الأسماءِ الخمسةِ الواوُ («حضرَ أخوكَ»).',
           rulingQuestion: 'لماذا تُعدُّ كلمة «أخاكَ» خطأً في جملة «حضرَ أخاكَ»؟',
@@ -4331,7 +4520,7 @@
           brief: '📌 القصة: أرادَ الشاهدُ أن يقولَ إنَّ طالبَيْنِ اثنَيْنِ هما مَن فازا بالمسابقةِ، لكنّهُ كتبَ الفاعلَ بالياءِ! اضغطي على الكلمةِ الخطأ.',
           tokens: ['يا', 'قاضيةُ،', 'انظري', 'الإفادةَ:', 'فازَ', 'الطالبينِ', 'في', 'مسابقةِ', 'الإلقاءِ.'],
           errorIndex: 5, // الطالبينِ
-          whisperHint: 'همسة: مَن الذي فاز؟ «الطالبانِ» فاعل مثنّى مرفوع بالألف لا بالياء!',
+          whisperHint: 'تلميح: مَن الذي فاز؟ «الطالبانِ» فاعل مثنّى مرفوع بالألف لا بالياء!',
           wordHint: 'المثنّى يُرفعُ بالألفِ، وقد جاءَ بعدَ الفعلِ «فازَ» فاعلاً مكتوباً بالياءِ!',
           rulingHint: 'الفاعلُ المثنّى علامةُ رفعِهِ الألفُ («فازَ الطالبانِ»).',
           rulingQuestion: 'لماذا تُعدُّ كلمة «الطالبينِ» خطأً في جملة «فازَ الطالبينِ»؟',
@@ -4356,7 +4545,7 @@
           brief: '📌 القصة: كافأتِ المعلمةُ طالبةً متفوقةً، لكنَّ الكاتبَ وضعَ الضمةَ على «الطالبةُ»! اضغطي على الكلمةِ الخطأ.',
           tokens: ['قاضيةَ', 'المحكمةِ،', 'ذكرتُ', 'في', 'التقريرِ:', 'كافأتِ', 'المعلمةُ', 'الطالبةُ', 'المتفوقةَ.'],
           errorIndex: 7, // الطالبةُ
-          whisperHint: 'همسة: «المعلمةُ» هي الفاعل، أمّا «الطالبة» فوقع عليها الفعل، إذن حقّها الفتحة!',
+          whisperHint: 'تلميح: «المعلمةُ» هي الفاعل، أمّا «الطالبة» فوقع عليها الفعل، إذن حقّها الفتحة!',
           wordHint: 'انظري إلى الكلمةِ الواقعةِ بعدَ «المعلمةُ»؛ هل يجوزُ رفعُ المفعولِ بهِ بالضمةِ؟',
           rulingHint: 'المفعولُ بهِ المفردُ منصوبٌ وعلامةُ نصبهِ الفتحةُ («كافأتِ المعلمةُ الطالبةَ»).',
           rulingQuestion: 'لماذا تُعدُّ الضمةُ على كلمة «الطالبةُ» خطأً في «كافأتِ المعلمةُ الطالبةُ المتفوقةَ»؟',
@@ -4381,7 +4570,7 @@
           brief: '📌 القصة: بدأَ المذيعُ جملتَهُ الاسميةَ بمبتدأٍ جمعِ مذكرٍ سالمٍ، لكنّهُ كتبَهُ بالياءِ! اضغطي على الكلمةِ الخطأ.',
           tokens: ['سعادةَ', 'القاضيةِ،', 'أعلنتُ', 'في', 'الإذاعةِ:', 'المجتهدينَ', 'مكرَّمونَ', 'في', 'حفلِ', 'التفوقِ.'],
           errorIndex: 5, // المجتهدينَ
-          whisperHint: 'همسة: الكلمةُ الأولى بعد النقطتَيْنِ مبتدأٌ مرفوعٌ، وجمع المذكر السالم يُرفع بالواو!',
+          whisperHint: 'تلميح: الكلمةُ الأولى بعد النقطتَيْنِ مبتدأٌ مرفوعٌ، وجمع المذكر السالم يُرفع بالواو!',
           wordHint: 'ابحثي عن المبتدأِ الذي بدأَتْ بهِ جملةُ الإذاعةِ؛ هل يُرفعُ جمعُ المذكرِ السالمِ بالياءِ؟',
           rulingHint: 'المبتدأُ مرفوعٌ، وعلامةُ رفعِ جمعِ المذكرِ السالمِ هي الواوُ («المجتهدونَ مكرَّمونَ»).',
           rulingQuestion: 'لماذا تُعدُّ كلمة «المجتهدينَ» خطأً في «المجتهدينَ مكرَّمونَ»؟',
@@ -4407,7 +4596,7 @@
           brief: '📌 القصة: دخلتْ أداةُ الجزمِ «لم» على فعلٍ من الأفعالِ الخمسةِ، لكنَّ النونَ بقيتْ في آخرِهِ! اضغطي على الفعلِ الخطأ.',
           tokens: ['سعادةَ', 'القاضيةِ،', 'تعهّدَ', 'المشاركونَ', 'بأنّهم', 'لم', 'يهملونَ', 'القاعدةَ', 'النحويةَ', 'أبداً.'],
           errorIndex: 6, // يهملونَ
-          whisperHint: 'همسة: بعد «لم» يُجزم الفعل من الأفعال الخمسة بحذف النون: «لم يهملوا»!',
+          whisperHint: 'تلميح: بعد «لم» يُجزم الفعل من الأفعال الخمسة بحذف النون: «لم يهملوا»!',
           wordHint: 'الفعلُ المضارعُ بعدَ «لم» من الأفعالِ الخمسةِ، وعلامةُ جزمِهِ حذفُ النونِ!',
           rulingHint: 'الأفعالُ الخمسةُ تُجزمُ بحذفِ النونِ بعدَ «لم» («لم يهملوا»).',
           rulingQuestion: 'لماذا يُعدُّ بقاءُ النونِ في «لم يهملونَ» خطأً نحويّاً؟',
@@ -4432,7 +4621,7 @@
           brief: '📌 القصة: جاءَ بعدَ كلمةِ «تكريمَ» مضافٌ إليهِ جمعُ مذكرٍ سالمٌ، فكتبَهُ الكاتبُ بالواوِ بدلَ الياءِ! اضغطي على الكلمةِ الخطأ.',
           tokens: ['يا', 'قاضيةُ،', 'قرأتُ', 'في', 'اللائحةِ:', 'حضرَ', 'تكريمَ', 'المتفوقونَ', 'جمعٌ', 'كبيرٌ', 'من', 'الأهالي.'],
           errorIndex: 7, // المتفوقونَ
-          whisperHint: 'همسة: «تكريمَ» مفعول به مضاف، والاسم بعده مضاف إليه مجرور بالياء!',
+          whisperHint: 'تلميح: «تكريمَ» مفعول به مضاف، والاسم بعده مضاف إليه مجرور بالياء!',
           wordHint: 'كلمةُ «المتفوقينَ» مضافٌ إليهِ مجرورٌ، وجمعُ المذكرِ السالمِ يُجرُّ بالياءِ لا بالواوِ!',
           rulingHint: 'المضافُ إليهِ مجرورٌ دائماً، وجمعُ المذكرِ السالمِ يُجرُّ بالياءِ («تكريمَ المتفوقينَ»).',
           rulingQuestion: 'لماذا تُعدُّ كلمة «المتفوقونَ» خطأً في «حضرَ تكريمَ المتفوقونَ جمعٌ كبيرٌ»؟',
@@ -4457,7 +4646,7 @@
           brief: '📌 القصة: وصفَ الشاهدُ هيئةَ الطالبةِ حينَ أقبلتْ (الحال)، لكنّهُ رفعَ الحالَ بالضمةِ! اضغطي على الكلمةِ الخطأ.',
           tokens: ['سعادةَ', 'القاضيةِ،', 'شاهدتُ', 'الفائزةَ', 'نفسَها:', 'أقبلتِ', 'الطالبةُ', 'إلى', 'المنصةِ', 'مبتسمةٌ.'],
           errorIndex: 9, // مبتسمةٌ.
-          whisperHint: 'همسة: نسأل عن الحال بـ«كيف»؛ كيف أقبلت الطالبة؟ «مبتسمةً» بالنصب!',
+          whisperHint: 'تلميح: نسأل عن الحال بـ«كيف»؛ كيف أقبلت الطالبة؟ «مبتسمةً» بالنصب!',
           wordHint: 'الكلمةُ الأخيرةُ تبيّنُ هيئةَ الطالبةِ عند إقبالِها، وحقُّ الحالِ النصبُ بالفتحةِ!',
           rulingHint: 'الحالُ المفردةُ منصوبةٌ بالفتحةِ دائماً: «أقبلتِ الطالبةُ مبتسمةً».',
           rulingQuestion: 'لماذا تُعدُّ الضمةُ على «مبتسمةٌ» خطأً في «أقبلتِ الطالبةُ إلى المنصةِ مبتسمةٌ»؟',
@@ -4482,7 +4671,7 @@
           brief: '📌 القصة: استخدمتِ المتسابقةُ اسمَ التفضيلِ «أكثرُ»، لكنّها رفعتِ التمييزَ بعدَهُ بالضمةِ! اضغطي على الكلمةِ الخطأ.',
           tokens: ['سعادةَ', 'القاضيةِ،', 'تفاخرتْ', 'المتسابقةُ', 'في', 'المناظرةِ:', 'أنا', 'أكثرُ', 'طالباتِ', 'الفصلِ', 'تفوقٌ', 'واجتهاداً!'],
           errorIndex: 10, // تفوقٌ
-          whisperHint: 'همسة: لاحظي الاسم النكرة بعد «أكثرُ طالبات الفصل»؛ حقّه النصب بالفتحة تمييزاً!',
+          whisperHint: 'تلميح: لاحظي الاسم النكرة بعد «أكثرُ طالبات الفصل»؛ حقّه النصب بالفتحة تمييزاً!',
           wordHint: 'قارني بينَ «تفوقٌ» و«اجتهاداً» المعطوفةِ عليها؛ يجبُ نصبُ التمييزِ بالفتحةِ!',
           rulingHint: 'التمييزُ بعدَ اسمِ التفضيلِ منصوبٌ بالفتحةِ («أكثرُ طالباتِ الفصلِ تفوقاً»).',
           rulingQuestion: 'لماذا تُعدُّ كلمة «تفوقٌ» خطأً في «أنا أكثرُ طالباتِ الفصلِ تفوقٌ واجتهاداً»؟',
@@ -4507,7 +4696,7 @@
           brief: '📌 القصة: دخلتْ «إنَّ» على اسمٍ من الأسماءِ الخمسةِ، لكنّهُ بقيَ مرفوعاً بالواوِ! اضغطي على الكلمةِ الخطأ.',
           tokens: ['سعادةَ', 'القاضيةِ،', 'سجّلتُ', 'في', 'الوثيقةِ:', 'إنَّ', 'أبوكَ', 'ذو', 'خلقٍ', 'عظيمٍ', 'وعلمٍ', 'واسعٍ.'],
           errorIndex: 6, // أبوكَ
-          whisperHint: 'همسة: الكلمة بعد «إنَّ» اسمها منصوب، والأسماء الخمسة تُنصب بالألف: «أباكَ»!',
+          whisperHint: 'تلميح: الكلمة بعد «إنَّ» اسمها منصوب، والأسماء الخمسة تُنصب بالألف: «أباكَ»!',
           wordHint: '«إنَّ» تنصبُ اسمَها، والأسماءُ الخمسةُ علامةُ نصبِها الألفُ لا الواوُ!',
           rulingHint: 'اسمُ «إنَّ» منصوبٌ بالألفِ لأنّهُ من الأسماءِ الخمسةِ: «إنَّ أباكَ ذو خلقٍ».',
           rulingQuestion: 'لماذا تُعدُّ كلمة «أبوكَ» خطأً في «إنَّ أبوكَ ذو خلقٍ»؟',
@@ -4533,7 +4722,7 @@
           brief: '📌 القصة: جُزمَ فعلُ الشرطِ «يجتهدْ» بعد «مَن»، لكنَّ جوابَ الشرطِ بقيَ مرفوعاً بالضمةِ وبألفهِ! اضغطي على الفعلِ الخطأ.',
           tokens: ['سعادةَ', 'القاضيةِ،', 'قرأتُ', 'القاعدةَ:', 'مَن', 'يجتهدْ', 'في', 'طلبِ', 'العلمِ', 'ينالُ', 'أعلى', 'المراتبِ.'],
           errorIndex: 9, // ينالُ
-          whisperHint: 'همسة: «مَن» تجزم فعلين؛ الفعل الثاني «ينالُ» جواب شرط يجب جزمه وحذف ألفه: «ينلْ»!',
+          whisperHint: 'تلميح: «مَن» تجزم فعلين؛ الفعل الثاني «ينالُ» جواب شرط يجب جزمه وحذف ألفه: «ينلْ»!',
           wordHint: 'جوابُ الشرطِ «ينالُ» جاءَ مرفوعاً بالضمةِ، وحقُّهُ الجزمُ بالسكونِ وحذفُ الألفِ: «ينلْ»!',
           rulingHint: 'جوابُ الشرطِ مجزومٌ بالسكونِ، وتُحذفُ الألفُ منعاً لالتقاءِ الساكنين («ينلْ»).',
           rulingQuestion: 'لماذا يُعدُّ الفعلُ «ينالُ» خطأً في أسلوبِ الشرطِ «مَن يجتهدْ... ينالُ»؟',
@@ -4558,7 +4747,7 @@
           brief: '📌 القصة: نصبَ الكاتبُ جمعَ المؤنثِ السالمِ بالفتحةِ ظنّاً أنَّ كلَّ منصوبٍ يُفتح! اضغطي على الكلمةِ الخطأ.',
           tokens: ['سعادةَ', 'القاضيةِ،', 'كافأتِ', 'المديرةُ', 'المتفوقاتَ', 'في', 'طابورِ', 'الصباحِ', 'أمامَ', 'الجميعِ.'],
           errorIndex: 4, // المتفوقاتَ
-          whisperHint: 'همسة: جمع المؤنث السالم يُنصب بالكسرة نيابةً عن الفتحة: «المتفوقاتِ»!',
+          whisperHint: 'تلميح: جمع المؤنث السالم يُنصب بالكسرة نيابةً عن الفتحة: «المتفوقاتِ»!',
           wordHint: '«المتفوقات» جمعُ مؤنثٍ سالمٌ وقعَ مفعولاً بهِ، وعلامةُ نصبهِ الكسرةُ لا الفتحةُ!',
           rulingHint: 'جمعُ المؤنثِ السالمِ يُنصبُ بالكسرةِ نيابةً عن الفتحةِ («كافأتِ المديرةُ المتفوقاتِ»).',
           rulingQuestion: 'لماذا تُعدُّ الفتحةُ على «المتفوقاتَ» خطأً في «كافأتِ المديرةُ المتفوقاتَ»؟',
@@ -4583,7 +4772,7 @@
           brief: '📌 القصة: كتبتِ المتهمةُ العددَ (11) لمعدودٍ مؤنثٍ («طالبةً»)، لكنّها ذكّرتِ الجزءَ الثاني منهُ! اضغطي على الكلمةِ الخطأ.',
           tokens: ['سعادةَ', 'القاضيةِ،', 'شاركتْ', 'في', 'المسابقةِ', 'إحدى', 'عشرَ', 'طالبةً', 'من', 'المرحلةِ', 'الثانويةِ.'],
           errorIndex: 6, // عشرَ
-          whisperHint: 'همسة: المعدود «طالبةً» مؤنث، والعدد 11 يطابق بجزأيه: «إحدى عشرةَ» بتاء التأنيث!',
+          whisperHint: 'تلميح: المعدود «طالبةً» مؤنث، والعدد 11 يطابق بجزأيه: «إحدى عشرةَ» بتاء التأنيث!',
           wordHint: 'انظري إلى كلمةِ «عشرَ» بعدَ «إحدى»؛ يجبُ تأنيثُها لمطابقةِ «طالبةً»: «عشرةَ»!',
           rulingHint: 'العددُ (11) يطابقُ المعدودَ بجزأيهِ؛ فنقولُ للمؤنثِ: «إحدى عشرةَ طالبةً».',
           rulingQuestion: 'لماذا تُعدُّ كلمة «عشرَ» خطأً في «إحدى عشرَ طالبةً»؟',
@@ -4608,7 +4797,7 @@
           brief: '📌 القصة: جرّتِ المتهمةُ كلمةَ «المتاحف» بالفتحةِ رغمَ دخولِ «أل» التعريفِ عليها! اضغطي على الكلمةِ الخطأ.',
           tokens: ['سعادةَ', 'القاضيةِ،', 'تجولتُ', 'في', 'المتاحفَ', 'الوطنيةِ', 'للاطلاعِ', 'على', 'المخطوطاتِ', 'العربيةِ.'],
           errorIndex: 4, // المتاحفَ
-          whisperHint: 'همسة: «المتاحف» ممنوعة من الصرف، لكن دخلتها «أل»! إذن تُجرّ بالكسرة لا بالفتحة!',
+          whisperHint: 'تلميح: «المتاحف» ممنوعة من الصرف، لكن دخلتها «أل»! إذن تُجرّ بالكسرة لا بالفتحة!',
           wordHint: 'كلمةُ «المتاحفَ» بعدَ «في» مقترنةٌ بـ«أل»، فتُجرُّ بالكسرةِ («في المتاحفِ»)!',
           rulingHint: 'الممنوعُ من الصرفِ يُجرُّ بالكسرةِ إذا اقترنَ بـ«أل» أو أُضيفَ («في المتاحفِ»).',
           rulingQuestion: 'لماذا تُعدُّ الفتحةُ على «المتاحفَ» خطأً في «في المتاحفَ الوطنيةِ»؟',
@@ -4633,7 +4822,7 @@
           brief: '📌 القصة: أكّدَ الشاهدُ اسمَ «الطالبتينِ» (مؤنث مثنى مجرور) بلفظِ توكيدٍ مذكرٍ مرفوعٍ! اضغطي على الكلمةِ الخطأ.',
           tokens: ['سعادةَ', 'القاضيةِ،', 'سلّمتُ', 'الجوائزَ', 'على', 'الطالبتينِ', 'كلاهما', 'في', 'حفلِ', 'التكريمِ.'],
           errorIndex: 6, // كلاهما
-          whisperHint: 'همسة: المؤكَّد «الطالبتينِ» مؤنث مجرور بالياء؛ إذن التوكيد يجب أن يكون «كلتيهما»!',
+          whisperHint: 'تلميح: المؤكَّد «الطالبتينِ» مؤنث مجرور بالياء؛ إذن التوكيد يجب أن يكون «كلتيهما»!',
           wordHint: 'كلمةُ «كلاهما» خالفتِ «الطالبتينِ» في التأنيثِ وفي علامةِ الجرِّ بالياءِ!',
           rulingHint: 'التوكيدُ المعنويُّ يتبعُ المؤكَّدَ: مؤنثٌ مجرورٌ بالياءِ فيُقالُ: «على الطالبتينِ كلتيهما».',
           rulingQuestion: 'لماذا تُعدُّ كلمة «كلاهما» خطأً في «على الطالبتينِ كلاهما»؟',
@@ -4681,6 +4870,8 @@
         hintOfferedRuling: false,
         hintShownRuling: false,
         whisperAvailable: false,
+        whisperMode: 'hint',
+        lastGavelWarnShown: false,
         whisperTimerHandle: null,
         gavels: 3,
         solvedCases: 0,
@@ -4818,6 +5009,9 @@
         hudGavelsLabel: document.getElementById('hudGavelsLabel'),
         timerDisplay: document.getElementById('timerDisplay'),
         gavelsRack: document.getElementById('gavelsRack'),
+        floatingGavelsBar: document.getElementById('floatingGavelsBar'),
+        floatingGavelsLabel: document.getElementById('floatingGavelsLabel'),
+        floatingGavelsRack: document.getElementById('floatingGavelsRack'),
         groupHudPanel: document.getElementById('groupHudPanel'),
         groupTurnEmoji: document.getElementById('groupTurnEmoji'),
         groupTurnTitle: document.getElementById('groupTurnTitle'),
@@ -4837,6 +5031,7 @@
         tokensContainer: document.getElementById('tokensContainer'),
         whisperCompanion: document.getElementById('whisperCompanion'),
         whisperAvatarWrap: document.getElementById('whisperAvatarWrap'),
+        whisperCloudTitle: document.getElementById('whisperCloudTitle'),
         whisperCloudText: document.getElementById('whisperCloudText'),
         whisperCloseBtn: document.getElementById('whisperCloseBtn'),
         whisperLampBtn: document.getElementById('whisperLampBtn'),
@@ -5039,27 +5234,71 @@
         if (screenEl !== el.courtScreen) {
           hideWhisperCompletely();
           if (el.wheelModal) el.wheelModal.classList.remove('visible');
+          if (el.nextCaseRow) el.nextCaseRow.classList.remove('visible');
         }
+        updateFloatingGavels();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function renderGavels() {
+      function createGavelNode(lost, isJustLost) {
+        const node = document.createElement('div');
+        node.className = 'gavel-icon' + (lost ? ' lost' : '') + (isJustLost ? ' just-lost' : '');
+        node.innerHTML = `
+          <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="4" width="16" height="9" rx="2.5" transform="rotate(-35 14 8.5)" fill="var(--gold-300)" stroke="var(--gold-600)" stroke-width="1.5"/>
+            <rect x="13" y="13" width="4" height="16" rx="2" transform="rotate(-35 15 21)" fill="var(--wood-700)" stroke="var(--wood-900)" stroke-width="1.2"/>
+          </svg>`;
+        return node;
+      }
+
+      function updateFloatingGavels() {
+        if (!el.floatingGavelsBar || !el.gavelsRack) return;
+        const inCourt = el.courtScreen.classList.contains('active')
+          && el.courtStageCard
+          && el.courtStageCard.style.display !== 'none';
+        if (!inCourt) {
+          el.floatingGavelsBar.classList.remove('visible');
+          return;
+        }
+        const box = el.gavelsRack.closest('.metric-box');
+        if (!box) {
+          el.floatingGavelsBar.classList.remove('visible');
+          return;
+        }
+        const rect = box.getBoundingClientRect();
+        el.floatingGavelsBar.classList.toggle('visible', rect.bottom < 8);
+      }
+
+      function renderGavels(justLostIdx = -1) {
         el.gavelsRack.innerHTML = '';
+        if (el.floatingGavelsRack) el.floatingGavelsRack.innerHTML = '';
         const isGroup = state.mode === 'group';
         const maxGavels = isGroup ? 2 : 3;
         const current = isGroup ? state.groupMatch.roundAttemptsLeft : state.gavels;
-        el.hudGavelsLabel.textContent = isGroup ? 'محاولات الجولة:' : 'هيبة المحكمة:';
+        const label = isGroup ? 'محاولات الجولة:' : 'هيبة المحكمة:';
+        el.hudGavelsLabel.textContent = label;
+        if (el.floatingGavelsLabel) el.floatingGavelsLabel.textContent = label;
         for (let i = 0; i < maxGavels; i++) {
           const lost = i >= current;
-          const svg = document.createElement('div');
-          svg.className = 'gavel-icon' + (lost ? ' lost' : '');
-          svg.innerHTML = `
-            <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-              <rect x="6" y="4" width="16" height="9" rx="2.5" transform="rotate(-35 14 8.5)" fill="var(--gold-300)" stroke="var(--gold-600)" stroke-width="1.5"/>
-              <rect x="13" y="13" width="4" height="16" rx="2" transform="rotate(-35 15 21)" fill="var(--wood-700)" stroke="var(--wood-900)" stroke-width="1.2"/>
-            </svg>`;
-          el.gavelsRack.appendChild(svg);
+          const isJustLost = i === justLostIdx;
+          el.gavelsRack.appendChild(createGavelNode(lost, isJustLost));
+          if (el.floatingGavelsRack) {
+            el.floatingGavelsRack.appendChild(createGavelNode(lost, isJustLost));
+          }
         }
+      }
+
+      function triggerGavelBoxAlert() {
+        const targets = [
+          el.gavelsRack && el.gavelsRack.closest('.metric-box'),
+          el.floatingGavelsBar && el.floatingGavelsBar.classList.contains('visible') ? el.floatingGavelsBar : null
+        ];
+        targets.forEach(target => {
+          if (!target) return;
+          target.classList.remove('gavel-alert');
+          void target.offsetWidth;
+          target.classList.add('gavel-alert');
+        });
       }
 
       function renderGroupHud() {
@@ -5174,18 +5413,22 @@
       function loseGavel() {
         if (state.mode === 'group') {
           if (state.groupMatch.roundAttemptsLeft > 0) {
+            const lostIdx = state.groupMatch.roundAttemptsLeft - 1;
             state.groupMatch.roundAttemptsLeft -= 1;
             const tIdx = state.groupMatch.activeTeamIdx;
             if (state.groupMatch.teams[tIdx]) {
               state.groupMatch.teams[tIdx].attemptsUsed += 1;
             }
-            renderGavels();
+            renderGavels(lostIdx);
+            triggerGavelBoxAlert();
           }
           return;
         }
         if (state.gavels > 0) {
+          const lostIdx = state.gavels - 1;
           state.gavels -= 1;
-          renderGavels();
+          renderGavels(lostIdx);
+          triggerGavelBoxAlert();
         }
       }
 
@@ -5215,13 +5458,14 @@
       function hideWhisperCompletely() {
         clearWhisperTimer();
         state.whisperAvailable = false;
+        state.whisperMode = 'hint';
         el.whisperCompanion.classList.remove('visible', 'tucking');
         el.whisperLampBtn.classList.remove('visible');
       }
 
       function tuckWhisperIntoLamp() {
         clearWhisperTimer();
-        if (!state.whisperAvailable) return;
+        if (!state.whisperAvailable && state.whisperMode !== 'warning') return;
         el.whisperCompanion.classList.add('tucking');
         el.whisperCompanion.classList.remove('visible');
         setTimeout(() => {
@@ -5232,19 +5476,28 @@
         }, 340);
       }
 
-      function showWhisperCompanion(playSound = true) {
+      function showWhisperCompanion(playSound = true, mode = 'hint', customTitle = '', customText = '') {
         clearWhisperTimer();
         const c = getActiveCase(state.currentCaseIdx);
-        state.whisperAvailable = true;
+        state.whisperMode = mode;
         el.whisperAvatarWrap.innerHTML = Avatars.advisor;
-        el.whisperCloudText.textContent = !state.wordFound ? c.whisperHint : c.rulingHint;
+
+        if (mode === 'warning') {
+          el.whisperCloudTitle.textContent = customTitle || '⚠️ تحذير أخير من المستشارة';
+          el.whisperCloudText.textContent = customText;
+        } else {
+          state.whisperAvailable = true;
+          el.whisperCloudTitle.textContent = '💡 تلميح المستشارة';
+          el.whisperCloudText.textContent = !state.wordFound ? c.whisperHint : c.rulingHint;
+        }
+
         el.whisperLampBtn.classList.remove('visible');
         el.whisperCompanion.classList.remove('tucking');
         void el.whisperCompanion.offsetWidth;
         el.whisperCompanion.classList.add('visible');
         if (playSound) SoundFX.playWhisper();
 
-        // تختفي الشخصية والغيمة مؤقتاً بعد 6 ثوانٍ داخل زر اللمبة
+        // تختفي الغيمة مؤقتاً بعد 6 ثوانٍ (وإن كان تلميحاً يظهر في زر اللمبة)
         state.whisperTimerHandle = setTimeout(() => {
           tuckWhisperIntoLamp();
         }, 6000);
@@ -5286,7 +5539,6 @@
         el.nextCaseBtnText.textContent = isLastTurn ? 'عرض النتائج وتتويج الفائز 🏆' : 'تدوير العجلة للدور التالي 🎡';
         el.nextCaseRow.classList.add('visible');
         renderProgressPills();
-        el.nextCaseRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
       function registerWrongAttempt() {
@@ -5299,21 +5551,33 @@
 
         state.caseWrongAttempts += 1;
 
-        // عند المحاولة الثانية الخاطئة: تظهر الشخصية الجانبية وتهمس في غيمة مؤقتاً ثم تختفي داخل اللمبة
-        if (state.caseWrongAttempts === 2) {
-          showWhisperCompanion(true);
+        // التحذير الأخير يظهر مكان الغيمة الجانبية عند بلوغ المطرقة الأخيرة (خسارة المطرقة الثانية)
+        if (state.gavels === 1 && !state.lastGavelWarnShown) {
+          state.lastGavelWarnShown = true;
+          showWhisperCompanion(
+            true,
+            'warning',
+            '⚠️ تحذير أخير',
+            'انتبهي! خسرتِ المطرقة الثانية ولم تبقَ معكِ سوى مطرقة واحدة فقط؛ إذا استُنفدت المطارق الثلاث فلن تنتقلي إلى القضية السرية!'
+          );
         }
 
-        if (state.caseWrongAttempts < 3) return;
+        // يظهر التلميح في الغيمة الجانبية عند المحاولة الثالثة الخاطئة، ثم يختفي داخل زر اللمبة
+        if (state.caseWrongAttempts === 3) {
+          showWhisperCompanion(true, 'hint');
+          return;
+        }
+
+        if (state.caseWrongAttempts < 4) return;
 
         if (!state.wordFound && !state.hintShownWord && !state.hintOfferedWord) {
           state.hintOfferedWord = true;
-          el.hintOfferPrompt.textContent = 'تكرّرت المحاولات الخاطئة (3 محاولات) في هذهِ القضية! هل ترغبينَ في عرضِ تلميحةٍ من مستشارِ المحكمة؟';
+          el.hintOfferPrompt.textContent = 'تكرّرت المحاولات الخاطئة في هذهِ القضية! هل ترغبينَ في عرضِ تلميحةٍ إضافيةٍ مفصّلة؟';
           el.hintOfferBox.classList.add('visible');
           el.hintOfferBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else if (state.wordFound && !state.caseSolved && !state.hintShownRuling && !state.hintOfferedRuling) {
           state.hintOfferedRuling = true;
-          el.hintOfferPrompt.textContent = 'بلغتِ 3 محاولات خاطئة في هذهِ القضية! هل ترغبينَ في تلميحةٍ تساعدكِ على إصدارِ الحكمِ الصحيح؟';
+          el.hintOfferPrompt.textContent = 'هل ترغبينَ في تلميحةٍ إضافيةٍ تساعدكِ على إصدارِ الحكمِ الصحيح؟';
           el.hintOfferBox.classList.add('visible');
           el.hintOfferBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
@@ -5394,6 +5658,7 @@
 
         void el.tokensContainer.offsetWidth;
         el.tokensContainer.classList.add('red-scan-animate');
+        updateFloatingGavels();
       }
 
       function handleWordSelect(wIdx, btnEl) {
@@ -5437,9 +5702,7 @@
             return;
           }
 
-          const gavelNote = state.gavels === 0
-            ? ' (تنبيه: نفدت المطارق الثلاث، ستستكملين المرافعة ولن تُفتح القضية السرية في هذه الجولة!)'
-            : '';
+          const gavelNote = getSingleGavelWarning();
           showFeedback('defense', 'محامي الدفاع يعترض بابتسامة ساخرة:', c.wrongWordMsg + gavelNote, Avatars.lawyer);
           registerWrongAttempt();
           state.selectedWordIdx = null;
@@ -5496,7 +5759,6 @@
             el.nextCaseBtnText.textContent = isLastTurn ? 'عرض النتائج وتتويج الفائز 🏆' : 'تدوير العجلة للدور التالي 🎡';
             el.nextCaseRow.classList.add('visible');
             renderProgressPills();
-            el.nextCaseRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             return;
           }
 
@@ -5509,14 +5771,13 @@
           if (state.currentCaseIdx < 3) {
             el.nextCaseBtnText.textContent = 'الانتقال إلى القضية التالية';
           } else if (state.currentCaseIdx === 3) {
-            el.nextCaseBtnText.textContent = state.gavels > 0 ? 'فحص ملف القضية السرية' : 'عرض الحكم النهائي والبطاقة';
+            el.nextCaseBtnText.textContent = state.gavels > 0 ? 'فحص ملف القضية السرية' : 'عرض النتيجة والبطاقة';
           } else {
-            el.nextCaseBtnText.textContent = 'إصدار ختم المحكمة النهائي';
+            el.nextCaseBtnText.textContent = 'عرض بطاقة التهنئة والنتيجة';
           }
 
           el.nextCaseRow.classList.add('visible');
           renderProgressPills();
-          el.nextCaseRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else {
           btnEl.classList.add('wrong');
           btnEl.disabled = true;
@@ -5536,12 +5797,17 @@
             return;
           }
 
-          const gavelNote = state.gavels === 0
-            ? ' (نفدت مطارق الهيبة الثلاث!)'
-            : '';
+          const gavelNote = getSingleGavelWarning();
           showFeedback('defense', 'محامي الدفاع يعلّق:', c.wrongRulingMsg + gavelNote, Avatars.lawyer);
           registerWrongAttempt();
         }
+      }
+
+      function getSingleGavelWarning() {
+        if (state.gavels === 0) {
+          return ' (تنبيه: نفدت المطارق الثلاث، ستستكملين المرافعة ولن تُفتح القضية السرية في هذه الجولة!)';
+        }
+        return '';
       }
 
       function handleNextCase() {
@@ -5721,7 +5987,7 @@
         el.statCases.textContent = `${state.solvedCases} / ${totalPossible}`;
         el.statTime.textContent = `${state.elapsedSeconds} ثانية`;
         el.statGavels.textContent = `${state.gavels} / 3`;
-        el.statSecret.textContent = state.secretSolved ? 'مفتوحة ومحلولة 🔓' : 'مغلقة 🔒';
+        el.statSecret.textContent = state.secretSolved ? 'تم حلّها ببراعة ✨🔓' : 'لم تُفتح 🔒';
 
         el.copyToast.classList.remove('visible');
         showScreen(el.verdictScreen);
@@ -5893,7 +6159,7 @@
 
         // 5. لوحة اسم الفائز / الطالبة
         ctx.fillStyle = pal.panelFill;
-        drawRoundRect(ctx, 68, 430, W - 136, 256, 22);
+        drawRoundRect(ctx, 68, 422, W - 136, 238, 22);
         ctx.fill();
         ctx.strokeStyle = pal.accent;
         ctx.lineWidth = 3;
@@ -5904,7 +6170,7 @@
         ctx.fillText(
           isGroup ? 'مبارك تميّز الفريق المشارك في منافسة المجموعات:' : 'مبارك تميّز ومشاركة القاضية اللغوية:',
           W / 2,
-          480
+          470
         );
 
         const displayName = isGroup
@@ -5912,14 +6178,14 @@
           : (state.studentClass ? `${state.studentName} (${state.studentClass})` : state.studentName);
         ctx.fillStyle = pal.inkDark;
         ctx.font = '900 40px Tajawal, sans-serif';
-        ctx.fillText(displayName, W / 2, 548, W - 190);
+        ctx.fillText(displayName, W / 2, 536, W - 190);
 
         ctx.fillStyle = pal.accentText;
         ctx.font = 'bold 31px Amiri, serif';
         ctx.fillText(
           isGroup ? (judicialTitle || state.groupMatch.lastCertificateSub) : `اللقب القضائي: ${judicialTitle}`,
           W / 2,
-          614,
+          602,
           W - 190
         );
 
@@ -5938,7 +6204,7 @@
         stats.forEach((st, idx) => {
           const sx = startX + idx * (cardW + gap);
           ctx.fillStyle = pal.boxBg;
-          drawRoundRect(ctx, sx, 718, cardW, 132, 18);
+          drawRoundRect(ctx, sx, 680, cardW, 118, 18);
           ctx.fill();
           ctx.strokeStyle = pal.accent;
           ctx.lineWidth = 2;
@@ -5946,12 +6212,34 @@
 
           ctx.fillStyle = pal.cream;
           ctx.font = 'bold 21px Tajawal, sans-serif';
-          ctx.fillText(st.label, sx + cardW / 2, 766);
+          ctx.fillText(st.label, sx + cardW / 2, 724);
 
           ctx.fillStyle = pal.accentSoft;
           ctx.font = '900 31px Tajawal, sans-serif';
-          ctx.fillText(st.val, sx + cardW / 2, 818);
+          ctx.fillText(st.val, sx + cardW / 2, 772);
         });
+
+        // شريط حالة القضية السرية على البطاقة في الوضع الفردي
+        if (!isGroup) {
+          ctx.fillStyle = pal.boxBg;
+          drawRoundRect(ctx, 68, 814, W - 136, 50, 14);
+          ctx.fill();
+          ctx.strokeStyle = state.secretSolved ? '#16a34a' : pal.accent;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = state.secretSolved ? (pal.accentSoft) : pal.cream;
+          ctx.font = '800 21px Tajawal, sans-serif';
+          ctx.fillText(
+            state.secretSolved
+              ? '🔓 القضية السرية: تم حلّها ببراعة وتفوّق! ✨'
+              : '🔒 القضية السرية: لم تُفتح (حافظي على المطارق في المحاولة القادمة!)',
+            W / 2,
+            846,
+            W - 170
+          );
+        }
 
         // خط فاصل سفلي
         ctx.strokeStyle = pal.accent;
@@ -5996,6 +6284,19 @@
         ctx.fillStyle = pal.cream;
         ctx.font = '21px Tajawal, sans-serif';
         ctx.fillText('الثانوية الرابعة والثلاثون بعد المئة — الرياض', W - 78, 1054, 620);
+
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.globalAlpha = 0.78;
+        ctx.fillStyle = pal.cream;
+        ctx.font = '500 16px Tajawal, sans-serif';
+        ctx.fillText(
+          'تنويه: هذه البطاقة تشجيعية ضمن نشاط لاصفّي تفاعلي، ولا تُعدُّ شهادةً أو وثيقةً رسميةً معتمدة.',
+          W / 2,
+          1108,
+          W - 136
+        );
+        ctx.restore();
       }
 
       function downloadCertificatePng() {
@@ -6381,6 +6682,7 @@
         state.wordFound = false;
         state.caseSolved = false;
         state.gavels = 3;
+        state.lastGavelWarnShown = false;
         state.solvedCases = 0;
         state.secretUnlocked = false;
         state.secretSolved = false;
@@ -6420,6 +6722,7 @@
 
         SoundFX.playClick();
         state.gavels = 3;
+        state.lastGavelWarnShown = false;
         state.solvedCases = 0;
         state.secretUnlocked = false;
         state.secretSolved = false;
@@ -6642,7 +6945,7 @@
         }
       });
 
-      el.whisperLampBtn.addEventListener('click', () => showWhisperCompanion(true));
+      el.whisperLampBtn.addEventListener('click', () => showWhisperCompanion(true, 'hint'));
       el.whisperCloseBtn.addEventListener('click', () => {
         SoundFX.playClick();
         tuckWhisperIntoLamp();
@@ -6681,7 +6984,11 @@
         });
       });
 
-      window.addEventListener('resize', () => updateDifficultyUI(state.difficulty));
+      window.addEventListener('resize', () => {
+        updateDifficultyUI(state.difficulty);
+        updateFloatingGavels();
+      }, { passive: true });
+      window.addEventListener('scroll', updateFloatingGavels, { passive: true });
       requestAnimationFrame(() => updateDifficultyUI('auto'));
       el.nextCaseBtn.addEventListener('click', handleNextCase);
 
