@@ -10,8 +10,8 @@
   <meta property="og:site_name" content="محكمة النحو | الثانوية 134 — الرياض" />
   <meta property="og:title" content="محكمة النحو | اليوم العالمي للغة العربية — إعداد الأستاذة: عهود القحطاني" />
   <meta property="og:description" content="لعبة تحقيق لغوي تفاعلية لطالبات المرحلة الثانوية بمناسبة اليوم العالمي للغة العربية (18 ديسمبر). اكشفي الكلمة المخالفة وأصدري الحكم الصحيح!" />
-  <meta property="og:image" content="https://hadi-m51.github.io/mahkamat-al-nahw/cover-v2.png" />
-  <meta property="og:image:secure_url" content="https://hadi-m51.github.io/mahkamat-al-nahw/cover-v2.png" />
+  <meta property="og:image" content="https://hadi-m51.github.io/mahkamat-al-nahw/cover-v3.png" />
+  <meta property="og:image:secure_url" content="https://hadi-m51.github.io/mahkamat-al-nahw/cover-v3.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="محكمة النحو | اليوم العالمي للغة العربية — إعداد الأستاذة: عهود القحطاني" />
   <meta name="twitter:description" content="لعبة تحقيق لغوي تفاعلية لطالبات المرحلة الثانوية بمناسبة اليوم العالمي للغة العربية (18 ديسمبر)." />
-  <meta name="twitter:image" content="https://hadi-m51.github.io/mahkamat-al-nahw/cover-v2.png" />
+  <meta name="twitter:image" content="https://hadi-m51.github.io/mahkamat-al-nahw/cover-v3.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b162c'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Cpath d='M32 12v36M16 20h32M15 20l-5 12a6 6 0 0 0 12 0l-5-12M47 20l-5 12a6 6 0 0 0 12 0l-5-12M22 48h20' stroke='%23f7e29c' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,6 +53,43 @@
       --radius-xl: 22px;
       --radius-lg: 16px;
       --radius-md: 12px;
+      --bg-base: #071021;
+      --bg-top: #0b162c;
+      --bg-mid: #0e1d38;
+      --bg-bottom: #190e08;
+      --bg-glow-1: rgba(212, 175, 55, 0.13);
+      --bg-glow-2: rgba(29, 53, 99, 0.55);
+      --letter-rgb: 247, 226, 156;
+    }
+
+    html[data-theme="emerald"] {
+      --bg-base: #041812;
+      --bg-top: #062119;
+      --bg-mid: #0b3629;
+      --bg-bottom: #071811;
+      --bg-glow-1: rgba(52, 211, 153, 0.14);
+      --bg-glow-2: rgba(212, 175, 55, 0.16);
+      --letter-rgb: 167, 243, 208;
+    }
+
+    html[data-theme="mahogany"] {
+      --bg-base: #1b0c05;
+      --bg-top: #2a1409;
+      --bg-mid: #432110;
+      --bg-bottom: #160903;
+      --bg-glow-1: rgba(232, 194, 82, 0.16);
+      --bg-glow-2: rgba(139, 73, 36, 0.42);
+      --letter-rgb: 243, 213, 116;
+    }
+
+    html[data-theme="plum"] {
+      --bg-base: #110924;
+      --bg-top: #170d2e;
+      --bg-mid: #27174d;
+      --bg-bottom: #110820;
+      --bg-glow-1: rgba(192, 132, 252, 0.16);
+      --bg-glow-2: rgba(212, 175, 55, 0.14);
+      --letter-rgb: 233, 213, 255;
     }
 
     * {
@@ -69,11 +106,11 @@
     body {
       font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
       font-size: clamp(14px, 1.6vw, 16px);
-      background-color: var(--navy-950);
+      background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.12) 0%, transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(29, 53, 99, 0.55) 0%, transparent 48%),
-        linear-gradient(180deg, #0b162c 0%, #0e1d38 55%, #190e08 100%);
+        radial-gradient(circle at 15% 15%, var(--bg-glow-1) 0%, transparent 44%),
+        radial-gradient(circle at 85% 20%, var(--bg-glow-2) 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
       color: var(--cream-50);
       min-height: 100vh;
       min-height: 100dvh;
@@ -81,6 +118,53 @@
       flex-direction: column;
       line-height: 1.65;
       overflow-x: hidden;
+      transition: background-color 0.45s ease;
+    }
+
+    /* Animated Floating Arabic Letters Ambient Background */
+    .arabic-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-glyph {
+      position: absolute;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      color: rgba(var(--letter-rgb), var(--glyph-alpha, 0.08));
+      user-select: none;
+      will-change: transform, opacity;
+      animation: floatArabicGlyph var(--dur, 24s) ease-in-out var(--delay, 0s) infinite alternate;
+      text-shadow: 0 2px 14px rgba(var(--letter-rgb), 0.06);
+    }
+
+    @keyframes floatArabicGlyph {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(var(--rot-a, -6deg)) scale(1);
+      }
+      50% {
+        transform: translate3d(var(--dx, 24px), var(--dy, -26px), 0) rotate(var(--rot-b, 6deg)) scale(1.06);
+      }
+      100% {
+        transform: translate3d(calc(var(--dx, 24px) * -0.6), calc(var(--dy, -26px) * 0.7), 0) rotate(var(--rot-a, -6deg)) scale(0.96);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .floating-glyph {
+        animation: none;
+      }
+    }
+
+    .court-trim,
+    .official-header,
+    .main-stage,
+    .official-footer {
+      position: relative;
+      z-index: 1;
     }
 
     .font-amiri {
@@ -190,6 +274,36 @@
       max-width: 100%;
     }
 
+    .header-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .theme-toggle {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-300);
+      border-radius: 12px;
+      padding: clamp(6px, 1.4vw, 8px) clamp(10px, 2.2vw, 13px);
+      min-height: 36px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(0.75rem, 2vw, 0.86rem);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(212, 175, 55, 0.22);
+    }
+
     .quran-verse-bar {
       background: linear-gradient(90deg, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.05));
       border-top: 1px solid rgba(212, 175, 55, 0.28);
@@ -197,12 +311,63 @@
       border-radius: 10px;
       padding: clamp(5px, 1.2vw, 7px) clamp(10px, 2vw, 14px);
       text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 12px;
+    }
+
+    .quran-verse-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 2px 10px;
+      cursor: pointer;
       font-family: 'Amiri', serif;
       font-size: clamp(0.98rem, 3.1vw, 1.38rem);
       color: var(--gold-300);
       letter-spacing: 0.2px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
       line-height: 1.65;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .quran-verse-btn:hover,
+    .quran-verse-btn:focus-visible {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(212, 175, 55, 0.42);
+      outline: none;
+    }
+
+    .verse-ref-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(7, 16, 33, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(0.75rem, 2vw, 0.86rem);
+      font-weight: 700;
+      color: var(--cream-100);
+      animation: fadeSlideIn 0.22s ease-out;
+    }
+
+    .verse-ref-badge.visible {
+      display: inline-flex;
+    }
+
+    .verse-surah-link {
+      color: var(--gold-300);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .verse-surah-link:hover {
+      color: #ffffff;
     }
 
     /* ================= MAIN CONTAINER ================= */
@@ -350,6 +515,10 @@
       z-index: 2;
     }
 
+    .lobby-grid > div {
+      min-width: 0;
+    }
+
     .game-kicker {
       display: inline-flex;
       align-items: center;
@@ -381,23 +550,59 @@
       max-width: 56ch;
     }
 
-    .rules-pills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
-      gap: clamp(8px, 2vw, 10px);
+    .rules-carousel-wrap {
       margin-bottom: clamp(12px, 2.5vw, 20px);
+      position: relative;
+    }
+
+    .rules-marquee-viewport {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 55, 0.5) rgba(7, 16, 33, 0.35);
+      padding: 4px 2px 8px;
+      cursor: grab;
+    }
+
+    .rules-marquee-viewport:active {
+      cursor: grabbing;
+    }
+
+    .rules-marquee-viewport::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .rules-marquee-viewport::-webkit-scrollbar-track {
+      background: rgba(7, 16, 33, 0.35);
+      border-radius: 999px;
+    }
+
+    .rules-marquee-viewport::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.55);
+      border-radius: 999px;
+    }
+
+    .rules-marquee-track {
+      display: flex;
+      flex-direction: row;
+      gap: clamp(10px, 2vw, 14px);
+      width: max-content;
     }
 
     .rule-pill {
-      background: rgba(7, 16, 33, 0.55);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: 12px;
-      padding: clamp(9px, 2vw, 11px) clamp(10px, 2.2vw, 12px);
+      flex: 0 0 clamp(210px, 60vw, 255px);
+      background: rgba(7, 16, 33, 0.62);
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: clamp(10px, 2.2vw, 13px) clamp(11px, 2.4vw, 14px);
       font-size: clamp(0.8rem, 2.1vw, 0.88rem);
       color: var(--cream-100);
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 9px;
+      user-select: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
     }
 
     .rule-pill > span {
@@ -1559,6 +1764,9 @@
   </style>
 </head>
 <body>
+  <!-- خلفية الحروف العربية المتحركة بشفافية ناعمة -->
+  <div id="arabicBgLayer" class="arabic-bg-layer" aria-hidden="true"></div>
+
   <div class="court-trim"></div>
 
   <!-- ================= الرأس الرسمي للمنصة (HEADER) ================= -->
@@ -1581,8 +1789,8 @@
             />
           </div>
           <div class="official-titles">
-            <div class="official-line-1">المملكة العربية السعودية — وزارة التعليم — الإدارة العامة للتعليم بمنطقة الرياض</div>
-            <div class="official-line-2">الثانوية الرابعة والثلاثون بعد المئة</div>
+            <div class="official-line-1">المملكة العربية السعودية · وزارة التعليم · إدارة تعليم الرياض</div>
+            <div class="official-line-2">الثانوية الرابعة والثلاثون بعد المئة · الفصل الدراسي الأول ١٤٤٨هـ</div>
           </div>
         </div>
 
@@ -1591,15 +1799,34 @@
             <span>📜</span>
             <span>اليوم العالمي للغة العربية — 18 ديسمبر</span>
           </div>
-          <button type="button" id="globalSoundBtn" class="sound-toggle" aria-label="كتم أو تشغيل الصوت">
-            <span id="soundIcon">🔊</span>
-            <span id="soundText">الصوت مفعّل</span>
-          </button>
+          <div class="header-controls-row">
+            <button type="button" id="themeSwitchBtn" class="theme-toggle" aria-label="تغيير ثيم الخلفية">
+              <span>🎨</span>
+              <span id="themeNameText">الثيم: كحلي ملكي</span>
+            </button>
+            <button type="button" id="globalSoundBtn" class="sound-toggle" aria-label="كتم أو تشغيل الصوت">
+              <span id="soundIcon">🔊</span>
+              <span id="soundText">الصوت مفعّل</span>
+            </button>
+          </div>
         </div>
       </div>
 
       <div class="quran-verse-bar">
-        ﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾
+        <button
+          type="button"
+          id="quranVerseBtn"
+          class="quran-verse-btn"
+          aria-expanded="false"
+          aria-controls="verseRefBadge"
+          title="انقري لعرض مرجع الآية"
+        >
+          ﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾
+        </button>
+        <span id="verseRefBadge" class="verse-ref-badge">
+          <span>📖</span>
+          <span>الآية الثانية من <a href="https://quran.com/ar/yusuf" target="_blank" rel="noopener noreferrer" class="verse-surah-link">سورة يوسف ↗</a></span>
+        </span>
       </div>
     </div>
   </header>
@@ -1618,26 +1845,51 @@
               يا سعادة <strong>القاضية اللغوية</strong>، قاعة المحكمة في حالة استنفار! خمس قضايا نحوية وصرفية شائكة تنتظر ذكاءكِ ودقة ملاحظتكِ لكشف الكلمة المخالفة قبل فوات الأوان.
             </p>
 
-            <div class="rules-pills">
-              <div class="rule-pill">
-                <span>🔍</span>
-                <div>
-                  <strong>1. اكشفي المخالفة</strong>
-                  انقري مباشرة على الكلمة المزوّرة في إفادة المتهم ثم اضغطي «أعترض!».
-                </div>
-              </div>
-              <div class="rule-pill">
-                <span>⚖️</span>
-                <div>
-                  <strong>2. أصدري الحكم</strong>
-                  اختاري التعليل النحوي أو الصرفي الصحيح لتثبيت محضر الجلسة.
-                </div>
-              </div>
-              <div class="rule-pill">
-                <span>🔨</span>
-                <div>
-                  <strong>3. هيبة المحكمة</strong>
-                  لديكِ 3 مطارق ذهبية؛ حافظي عليها لفتح القضية الخامسة السرية!
+            <div class="rules-carousel-wrap" dir="ltr">
+              <div class="rules-marquee-viewport" id="rulesViewport" tabindex="0" aria-label="خطوات اللعب الثلاث — اسحبي للتمرير">
+                <div class="rules-marquee-track" id="rulesTrack">
+                  <div class="rule-pill" dir="rtl">
+                    <span>🔍</span>
+                    <div>
+                      <strong>1. اكشفي المخالفة</strong>
+                      انقري مباشرة على الكلمة المزوّرة في إفادة المتهم ثم اضغطي «أعترض!».
+                    </div>
+                  </div>
+                  <div class="rule-pill" dir="rtl">
+                    <span>⚖️</span>
+                    <div>
+                      <strong>2. أصدري الحكم</strong>
+                      اختاري التعليل النحوي أو الصرفي الصحيح لتثبيت محضر الجلسة.
+                    </div>
+                  </div>
+                  <div class="rule-pill" dir="rtl">
+                    <span>🔨</span>
+                    <div>
+                      <strong>3. هيبة المحكمة</strong>
+                      لديكِ 3 مطارق ذهبية؛ حافظي عليها لفتح القضية الخامسة السرية!
+                    </div>
+                  </div>
+                  <div class="rule-pill" dir="rtl" aria-hidden="true">
+                    <span>🔍</span>
+                    <div>
+                      <strong>1. اكشفي المخالفة</strong>
+                      انقري مباشرة على الكلمة المزوّرة في إفادة المتهم ثم اضغطي «أعترض!».
+                    </div>
+                  </div>
+                  <div class="rule-pill" dir="rtl" aria-hidden="true">
+                    <span>⚖️</span>
+                    <div>
+                      <strong>2. أصدري الحكم</strong>
+                      اختاري التعليل النحوي أو الصرفي الصحيح لتثبيت محضر الجلسة.
+                    </div>
+                  </div>
+                  <div class="rule-pill" dir="rtl" aria-hidden="true">
+                    <span>🔨</span>
+                    <div>
+                      <strong>3. هيبة المحكمة</strong>
+                      لديكِ 3 مطارق ذهبية؛ حافظي عليها لفتح القضية الخامسة السرية!
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2370,6 +2622,13 @@
         globalSoundBtn: document.getElementById('globalSoundBtn'),
         soundIcon: document.getElementById('soundIcon'),
         soundText: document.getElementById('soundText'),
+        themeSwitchBtn: document.getElementById('themeSwitchBtn'),
+        themeNameText: document.getElementById('themeNameText'),
+        quranVerseBtn: document.getElementById('quranVerseBtn'),
+        verseRefBadge: document.getElementById('verseRefBadge'),
+        arabicBgLayer: document.getElementById('arabicBgLayer'),
+        rulesViewport: document.getElementById('rulesViewport'),
+        rulesTrack: document.getElementById('rulesTrack'),
         moeLogoImg: document.getElementById('moeLogoImg'),
         creditsTriggerBtn: document.getElementById('creditsTriggerBtn'),
         footerSupervisorLine: document.getElementById('footerSupervisorLine'),
@@ -2855,12 +3114,12 @@
         // النصوص الرسمية بجانب الشعار (محاذاة لليمين ضمن عرض محدد)
         ctx.textAlign = 'right';
         ctx.fillStyle = '#f7efe0';
-        ctx.font = 'bold 23px Tajawal, sans-serif';
-        ctx.fillText('المملكة العربية السعودية — وزارة التعليم', W - 264, 92, 620);
+        ctx.font = 'bold 21px Tajawal, sans-serif';
+        ctx.fillText('المملكة العربية السعودية · وزارة التعليم · إدارة تعليم الرياض', W - 264, 92, 620);
 
         ctx.fillStyle = '#f7e29c';
-        ctx.font = '800 24px Tajawal, sans-serif';
-        ctx.fillText('تعليم الرياض — الثانوية الرابعة والثلاثون بعد المئة', W - 264, 128, 620);
+        ctx.font = '800 22px Tajawal, sans-serif';
+        ctx.fillText('الثانوية الرابعة والثلاثون بعد المئة · الفصل الدراسي الأول ١٤٤٨هـ', W - 264, 128, 620);
 
         // شارة المناسبة في سطر مستقل أسفل الشعار والنص الرسمي
         ctx.fillStyle = 'rgba(212, 175, 55, 0.16)';
@@ -3120,6 +3379,153 @@
         el.soundText.textContent = SoundFX.muted ? 'الصوت مكتوم' : 'الصوت مفعّل';
         if (!SoundFX.muted) SoundFX.playClick();
       });
+
+      /* ================= 9. الثيمات + حروف الخلفية + الآية + حركة البطاقات ================= */
+      const THEMES = [
+        { id: 'navy', label: 'كحلي ملكي' },
+        { id: 'emerald', label: 'زمردي سعودي' },
+        { id: 'mahogany', label: 'خشب القاعة' },
+        { id: 'plum', label: 'ليلي أرجواني' }
+      ];
+      let currentThemeIdx = 0;
+
+      function applyTheme(idx) {
+        currentThemeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
+        const theme = THEMES[currentThemeIdx];
+        if (theme.id === 'navy') {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', theme.id);
+        }
+        el.themeNameText.textContent = `الثيم: ${theme.label}`;
+        try { localStorage.setItem('mahkamat_theme', theme.id); } catch (e) {}
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('mahkamat_theme');
+        const foundIdx = THEMES.findIndex(t => t.id === savedTheme);
+        if (foundIdx !== -1) applyTheme(foundIdx);
+      } catch (e) {}
+
+      el.themeSwitchBtn.addEventListener('click', () => {
+        SoundFX.playClick();
+        applyTheme(currentThemeIdx + 1);
+      });
+
+      // توليد حروف عربية شفافة متحركة في الخلفية
+      (function initArabicAmbientLetters() {
+        const glyphs = ['ض', 'ن', 'ق', 'ع', 'ف', 'أ', 'ل', 'م', 'س', 'ح', 'ك', 'ي', 'ر', 'ت', 'ج', 'ب', 'هـ', 'ط', 'ص', 'و', 'ش', 'د'];
+        const frag = document.createDocumentFragment();
+        glyphs.forEach((ch, i) => {
+          const span = document.createElement('span');
+          span.className = 'floating-glyph';
+          span.textContent = ch;
+          const top = (i * 17 + 6) % 92;
+          const left = (i * 23 + 4) % 94;
+          const sizeRem = 2.1 + (i % 5) * 0.72;
+          const alpha = (0.05 + (i % 4) * 0.018).toFixed(3);
+          const dur = 18 + (i % 6) * 3.5;
+          const delay = -((i * 2.7) % 18);
+          const dx = (i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 7);
+          const dy = (i % 3 === 0 ? -1 : 1) * (14 + (i % 5) * 6);
+          const rotA = -10 + (i % 5) * 3;
+          const rotB = 10 - (i % 4) * 3;
+
+          span.style.top = `${top}%`;
+          span.style.left = `${left}%`;
+          span.style.fontSize = `clamp(${(sizeRem * 0.7).toFixed(2)}rem, ${sizeRem.toFixed(2)}vw, ${(sizeRem * 1.25).toFixed(2)}rem)`;
+          span.style.setProperty('--glyph-alpha', alpha);
+          span.style.setProperty('--dur', `${dur}s`);
+          span.style.setProperty('--delay', `${delay}s`);
+          span.style.setProperty('--dx', `${dx}px`);
+          span.style.setProperty('--dy', `${dy}px`);
+          span.style.setProperty('--rot-a', `${rotA}deg`);
+          span.style.setProperty('--rot-b', `${rotB}deg`);
+          frag.appendChild(span);
+        });
+        el.arabicBgLayer.appendChild(frag);
+      })();
+
+      // إظهار مرجع الآية الثانية من سورة يوسف عند النقر على الآية
+      el.quranVerseBtn.addEventListener('click', () => {
+        SoundFX.playClick();
+        const isOpen = el.verseRefBadge.classList.toggle('visible');
+        el.quranVerseBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      // حركة بطاقات القواعد الثلاث من اليسار لليمين مع دعم التمرير الحر (Scroll)
+      (function initRulesMarquee() {
+        const vp = el.rulesViewport;
+        const track = el.rulesTrack;
+        if (!vp || !track) return;
+
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let pausedUntil = 0;
+        let isHovering = false;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartScroll = 0;
+        let initialized = false;
+
+        function getHalfWidth() {
+          return track.scrollWidth / 2;
+        }
+
+        function ensureInit() {
+          const half = getHalfWidth();
+          if (!initialized && half > 0) {
+            vp.scrollLeft = half;
+            initialized = true;
+          }
+        }
+
+        function pauseTemporarily(ms) {
+          pausedUntil = Date.now() + ms;
+        }
+
+        vp.addEventListener('mouseenter', () => { isHovering = true; });
+        vp.addEventListener('mouseleave', () => { isHovering = false; });
+        vp.addEventListener('touchstart', () => pauseTemporarily(3000), { passive: true });
+        vp.addEventListener('wheel', () => pauseTemporarily(2500), { passive: true });
+
+        vp.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'touch') return;
+          isDragging = true;
+          dragStartX = e.clientX;
+          dragStartScroll = vp.scrollLeft;
+          pauseTemporarily(3000);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - dragStartX;
+          vp.scrollLeft = dragStartScroll - dx;
+        });
+
+        window.addEventListener('pointerup', () => {
+          if (isDragging) {
+            isDragging = false;
+            pauseTemporarily(2000);
+          }
+        });
+
+        function tick() {
+          ensureInit();
+          if (!reducedMotion && !isHovering && !isDragging && Date.now() > pausedUntil && el.entryScreen.classList.contains('active')) {
+            const half = getHalfWidth();
+            if (half > 0) {
+              // تقليل scrollLeft في حاوية dir="ltr" يحرك البطاقات بصرياً من اليسار إلى اليمين
+              vp.scrollLeft -= 0.65;
+              if (vp.scrollLeft <= 1) {
+                vp.scrollLeft += half;
+              }
+            }
+          }
+          requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+      })();
 
       el.creditsTriggerBtn.addEventListener('click', () => {
         SoundFX.playClick();
